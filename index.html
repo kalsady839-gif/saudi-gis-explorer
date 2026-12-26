@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Saudi GIS Explorer — an interactive geographic information system for exploring Saudi cities on a map." />
+  <title>Saudi GIS Explorer | مستكشف نظم المعلومات الجغرافية</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">◎</div>
+      <div>
+        <h1>Saudi GIS Explorer</h1>
+        <p>مستكشف نظم المعلومات الجغرافية للمدن السعودية</p>
+      </div>
+    </div>
+    <div class="stats" aria-label="إحصائيات">
+      <div class="stat"><strong id="statCities">0</strong><span>مدينة</span></div>
+      <div class="stat"><strong id="statRegions">0</strong><span>منطقة</span></div>
+      <div class="stat"><strong id="statShown">0</strong><span>نتيجة ظاهرة</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <section class="card">
+        <h2>البحث والتصفية</h2>
+        <label class="field">
+          <span>ابحث باسم المدينة</span>
+          <input id="searchInput" type="search" placeholder="مثال: المدينة المنورة أو Madinah" />
+        </label>
+        <label class="field">
+          <span>المنطقة</span>
+          <select id="regionSelect"><option value="all">كل المناطق</option></select>
+        </label>
+        <label class="field">
+          <span>التصنيف</span>
+          <select id="categorySelect">
+            <option value="all">كل التصنيفات</option>
+            <option value="capital">عاصمة / مقر إمارة</option>
+            <option value="coastal">ساحلية</option>
+            <option value="heritage">تراثية / سياحية</option>
+            <option value="mountain">جبلية</option>
+          </select>
+        </label>
+        <button id="resetBtn" class="btn btn-ghost" type="button">إعادة تعيين الفلاتر</button>
+      </section>
+
+      <section class="card">
+        <h2>حاسبة المسافة</h2>
+        <p class="hint">اختر مدينتين لحساب المسافة المستقيمة بينهما (Haversine).</p>
+        <label class="field"><span>من</span><select id="fromSelect"></select></label>
+        <label class="field"><span>إلى</span><select id="toSelect"></select></label>
+        <div class="distance" id="distanceResult">—</div>
+      </section>
+
+      <section class="card grow">
+        <h2>المدن</h2>
+        <ul id="cityList" class="city-list"></ul>
+        <p id="emptyState" class="empty" hidden>لا توجد نتائج مطابقة.</p>
+      </section>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map" role="application" aria-label="خريطة تفاعلية للمدن السعودية"></div>
+      <div class="map-note">البيانات توضيحية لأغراض العرض والتعلم في نظم المعلومات الجغرافية.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built with HTML, CSS, JavaScript &amp; Leaflet</span>
+    <span>Saudi GIS Explorer © 2026</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
